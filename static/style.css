@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #a5e7ff,
+        #c6f5d5,
+        #fff0b8
+    );
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #34546b;
+}
+
+.header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #21875c;
+}
+
+.header-label {
+    background: #ffffffa8;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: #5485a1;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.welcome {
+    text-align: center;
+    margin: 25px 0 30px;
+}
+
+.welcome h1 {
+    font-size: 48px;
+    color: #248b65;
+    text-shadow: 2px 3px 0 white;
+}
+
+.welcome p {
+    font-size: 17px;
+    color: #5e8294;
+    margin-top: 8px;
+}
+
+.game-card {
+    background: white;
+    padding: 20px;
+    border-radius: 28px;
+    box-shadow: 0 15px 40px #4c9b9b30;
+}
+
+.game-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.score-box,
+.level-box {
+    background: #fff3bd;
+    border-radius: 14px;
+    padding: 10px 18px;
+    min-width: 105px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.level-box {
+    background: #e6dcff;
+}
+
+.score-box span,
+.level-box span {
+    font-size: 11px;
+    color: #8b7741;
+    font-weight: 600;
+}
+
+.score-box strong,
+.level-box strong {
+    font-size: 23px;
+    color: #a77a1c;
+}
+
+.level-box strong {
+    color: #7754bb;
+}
+
+.camera-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #e5f8eb;
+    padding: 13px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    color: #368456;
+}
+
+.camera-light {
+    width: 10px;
+    height: 10px;
+    background: #e7a43c;
+    border-radius: 50%;
+}
+
+.camera-light.active {
+    background: #38c976;
+    box-shadow: 0 0 10px #38c976;
+}
+
+.game-screen {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #9de3ff;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.start-overlay,
+.game-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #225b707e;
+    z-index: 5;
+}
+
+.start-content {
+    background: white;
+    padding: 35px 55px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #234b5b45;
+}
+
+.big-turtle {
+    font-size: 75px;
+    animation: bounce 1.2s infinite;
+}
+
+.start-content h2 {
+    color: #258d62;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.start-content p {
+    color: #8299a6;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #40d68b, #16a76e);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 5px 15px #35bd8150;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+.game-over {
+    flex-direction: column;
+    gap: 15px;
+    color: white;
+}
+
+.game-over h2 {
+    font-size: 45px;
+    color: #ffdf67;
+}
+
+.game-over p {
+    font-size: 18px;
+}
+
+.final-score {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.gesture-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gesture-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    background: #f0f9ff;
+    border-radius: 17px;
+}
+
+.gesture-item:nth-child(2) {
+    background: #fff2df;
+}
+
+.gesture-item:nth-child(3) {
+    background: #f4ecff;
+}
+
+.gesture-icon {
+    font-size: 34px;
+}
+
+.gesture-item strong {
+    font-size: 13px;
+}
+
+.gesture-item p {
+    font-size: 12px;
+    color: #8198a6;
+    margin-top: 4px;
+}
+
+.status-message {
+    margin-top: 20px;
+    background: #e5f8eb;
+    padding: 15px;
+    border-radius: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+.status-message span {
+    color: #398d60;
+    font-weight: 700;
+}
+
+.status-message strong {
+    color: #426c82;
+}
+
+.instructions {
+    margin: 45px 0;
+    text-align: center;
+}
+
+.instructions h2 {
+    font-size: 29px;
+    color: #28875f;
+    margin-bottom: 20px;
+}
+
+.instruction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.instruction-card {
+    background: #ffffffd9;
+    padding: 25px 15px;
+    border-radius: 20px;
+    box-shadow: 0 7px 20px #548d8d20;
+}
+
+.instruction-card span {
+    font-size: 40px;
+}
+
+.instruction-card h3 {
+    color: #398e70;
+    margin: 10px 0;
+}
+
+.instruction-card p {
+    color: #8197a4;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #578d82;
+    font-weight: 600;
+}
+
+.cloud {
+    position: fixed;
+    background: #ffffff80;
+    border-radius: 50px;
+    z-index: -1;
+}
+
+.cloud-one {
+    width: 120px;
+    height: 35px;
+    top: 30%;
+    left: 3%;
+}
+
+.cloud-two {
+    width: 160px;
+    height: 45px;
+    top: 65%;
+    right: 2%;
+}
+
+.cloud-three {
+    width: 90px;
+    height: 28px;
+    top: 80%;
+    left: 10%;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .welcome h1 {
+        font-size: 35px;
+    }
+
+    .game-topbar {
+        justify-content: center;
+    }
+
+    .gesture-panel,
+    .instruction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-screen {
+        aspect-ratio: 1 / 1;
+    }
+
+    .start-content {
+        padding: 20px;
+    }
+
+    .start-content h2 {
+        font-size: 20px;
+    }
+}

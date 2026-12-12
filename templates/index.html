@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turtle Adventure | Hand Gesture Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop>
+        <source src="{{ url_for('static', filename='audio/music.mp3') }}"
+                type="audio/mpeg">
+    </audio>
+
+    <div class="background-decoration">
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo">🐢 TURTLE ADVENTURE</div>
+        <div class="header-label">HAND GESTURE GAME</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Let's Play!</h1>
+            <p>Control your little turtle with your hand movements.</p>
+        </section>
+
+        <section class="game-card">
+
+            <div class="game-topbar">
+                <div class="score-box">
+                    <span>⭐ SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="level-box">
+                    <span>🌈 LEVEL</span>
+                    <strong id="level">1</strong>
+                </div>
+
+                <div class="camera-box">
+                    <span class="camera-light" id="cameraLight"></span>
+                    <span id="cameraStatus">Menghubungkan kamera...</span>
+                </div>
+            </div>
+
+            <div class="game-screen">
+
+                <canvas id="gameCanvas"
+                        width="1000"
+                        height="500">
+                </canvas>
+
+                <div class="start-overlay" id="startOverlay">
+                    <div class="start-content">
+                        <div class="big-turtle">🐢</div>
+                        <h2>TURTLE ADVENTURE</h2>
+                        <p>Ready for an adventure?</p>
+                        <button id="startButton">START GAME 🚀</button>
+                    </div>
+                </div>
+
+                <div class="game-over hidden" id="gameOver">
+                    <h2>GAME OVER!</h2>
+                    <p>Your adventure has ended.</p>
+
+                    <div class="final-score">
+                        Score: <span id="finalScore">0</span>
+                    </div>
+
+                    <button id="restartButton">PLAY AGAIN 🔄</button>
+                </div>
+
+            </div>
+
+            <div class="gesture-panel">
+
+                <div class="gesture-item">
+                    <div class="gesture-icon">☝️</div>
+                    <div>
+                        <strong>ONE FINGER</strong>
+                        <p>Jump!</p>
+                    </div>
+                </div>
+
+                <div class="gesture-item">
+                    <div class="gesture-icon">✊</div>
+                    <div>
+                        <strong>MAKE A FIST</strong>
+                        <p>Walk forward!</p>
+                    </div>
+                </div>
+
+                <div class="gesture-item">
+                    <div class="gesture-icon">🖐️</div>
+                    <div>
+                        <strong>OPEN HAND</strong>
+                        <p>Stop!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="status-message">
+                <span>🎮 CONTROL:</span>
+                <strong id="gestureLabel">Menunggu gerakan tangan...</strong>
+            </div>
+
+        </section>
+
+        <section class="instructions">
+            <h2>🌟 How To Play</h2>
+
+            <div class="instruction-grid">
+
+                <div class="instruction-card">
+                    <span>☝️</span>
+                    <h3>Jump</h3>
+                    <p>Angkat telunjuk saja untuk melompat.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <span>✊</span>
+                    <h3>Walk</h3>
+                    <p>Kepalkan tangan untuk berjalan.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <span>🖐️</span>
+                    <h3>Stop</h3>
+                    <p>Buka telapak tangan untuk berhenti.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            Made with 💚 for Turtle Adventure
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+
+</body>
+</html>
